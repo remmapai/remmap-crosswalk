@@ -108,6 +108,37 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["technique_id"],
         },
     },
+    {
+        "name": "check_regulatory_citations",
+        "description": "Deterministically verify EU AI Act, DORA, NIST AI RMF 1.0, and NIST SP 800-53 / FedRAMP citations in the crosswalk against bundled official catalogs, plus framework freshness and Regulation (EU) 2026/1744 timeline metadata.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "framework": {
+                    "type": "string",
+                    "description": "Optional framework filter (e.g. eu-ai-act, dora, nist-ai-rmf-1.0, fedramp).",
+                }
+            },
+        },
+    },
+    {
+        "name": "lookup_regulatory_citation",
+        "description": "Look up an official EU AI Act, DORA, NIST AI RMF 1.0, or NIST SP 800-53 article/control ID, official title, known renumbering notes, and active timeline.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "framework": {
+                    "type": "string",
+                    "description": "Regulatory catalog (eu-ai-act, dora, nist-ai-rmf-1.0, or nist-sp-800-53-r5).",
+                },
+                "citation_id": {
+                    "type": "string",
+                    "description": "Article or control identifier (e.g. Art. 29, Art. 72, GV-1.6, AC-3).",
+                },
+            },
+            "required": ["framework", "citation_id"],
+        },
+    },
 ]
 
 
@@ -166,6 +197,14 @@ def handle_request(store: CrosswalkStore, msg: dict[str, Any]) -> dict[str, Any]
                 verified_only=bool(args.get("verified_only", True)),
                 limit=int(args.get("limit", 25)),
             )
+        elif name == "check_regulatory_citations":
+            payload = store.audit_citations(
+                framework=str(args["framework"]) if args.get("framework") else None
+            )
+        elif name == "lookup_regulatory_citation":
+            if "framework" not in args or "citation_id" not in args:
+                return _jsonrpc_error(req_id, -32602, "Missing required arguments: framework and citation_id")
+            payload = store.lookup_citation(str(args["framework"]), str(args["citation_id"]))
         else:
             return _jsonrpc_error(req_id, -32601, f"Unknown tool: {name}")
         return _jsonrpc_result(

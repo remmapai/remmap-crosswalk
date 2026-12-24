@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .citations import render_citations_markdown
 from .mcp_server import serve_stdio
 from .stix_export import build_stix_bundle
 from .store import CrosswalkStore
@@ -76,6 +77,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_stix = sub.add_parser("export-stix", help="Export STIX 2.1 bundle from derived crosswalk.json.")
     p_stix.add_argument("--derived-dir", type=Path, default=None)
     p_stix.add_argument("--output", type=Path, default=None, help="Write STIX JSON to file instead of stdout.")
+
+    p_cit = sub.add_parser(
+        "citations",
+        aliases=["check-citations"],
+        help="Verify regulatory citations (EU AI Act, DORA, NIST AI RMF, NIST 800-53) against bundled official catalogs.",
+    )
+    p_cit.add_argument("--derived-dir", type=Path, default=None)
+    p_cit.add_argument("--format", choices=["json", "markdown"], default="json")
+    p_cit.add_argument("--framework", default=None, help="Filter audit to one regulatory framework (e.g. eu-ai-act, dora, nist-ai-rmf-1.0, fedramp).")
+    p_cit.add_argument("--fail-on-mismatch", action="store_true", help="Exit with code 2 if any regulatory citation mismatch or missing ID exists.")
+    p_cit.add_argument("--lookup", nargs=2, metavar=("FRAMEWORK", "ID"), default=None, help="Look up a single official citation (e.g. --lookup eu-ai-act 'Art. 29').")
 
     p_mcp = sub.add_parser("mcp-server", help="Run read-only JSON-RPC 2.0 MCP server over stdio.")
     p_mcp.add_argument("--derived-dir", type=Path, default=None)
@@ -189,6 +201,23 @@ def _dispatch(args, default_root, derived_dir):
             args.output.write_text(payload, encoding="utf-8")
         else:
             sys.stdout.write(payload)
+        return 0
+
+    if args.command in ("citations", "check-citations"):
+        store = CrosswalkStore.from_dir(derived_dir)
+        if args.lookup:
+            fw, cid = args.lookup
+            res = store.lookup_citation(fw, cid)
+            print(json.dumps(res, indent=2))
+            return 0 if res.get("found") else 2
+        report = store.audit_citations(framework=args.framework)
+        if args.format == "markdown":
+            print(render_citations_markdown(report))
+        else:
+            print(json.dumps(report, indent=2))
+        summary = report.get("summary") or {}
+        if args.fail_on_mismatch and (summary.get("mismatch_rows", 0) > 0 or summary.get("missing_id_rows", 0) > 0):
+            return 2
         return 0
 
     if args.command == "mcp-server":

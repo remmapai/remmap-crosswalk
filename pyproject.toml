@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "remmap-crosswalk"
-version = "0.1.1"
+version = "0.2.0"
 description = "Living, verified, machine-readable crosswalk and drift detector for AI & agent security frameworks (MITRE ATLAS, OWASP GenAI/Agentic/MCP, CSA MAESTRO, NIST) with STIX 2.1 export and a local stdio MCP server."
 readme = "README.md"
 license = { text = "MIT" }

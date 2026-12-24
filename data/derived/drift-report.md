@@ -1,6 +1,6 @@
 # RemMap Living Crosswalk — Empirical Drift Report
 
-- **Generated (UTC):** `2026-12-23T23:01:52Z`
+- **Generated (UTC):** `2026-12-24T18:05:06Z`
 - **MITRE ATLAS live upstream version:** `2026.12`
 - **OWASP GenAI Crosswalk version:** `4.0.0` (registry pins ATLAS `2026.10`)
 - **Total crosswalk mapping rows audited:** `3782`

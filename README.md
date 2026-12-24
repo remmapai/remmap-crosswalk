@@ -11,7 +11,7 @@
 
 > **Empirical finding:** **6 of 31 unique MITRE ATLAS IDs cited in OWASP GenAI Crosswalk v4.0.0 are stale.** They no longer exist in MITRE ATLAS v2026.12, and 16 mapping rows are affected.
 
-**More from RemMap:** [RemMap tools](https://remmap.com/tools) · [Research: Drift in AI Security Crosswalks (Paper #1)](https://remmap.com/research/drift-in-ai-security-crosswalks) · [State of Agent & MCP Security, December 2026](https://remmap.com/reports/state-of-agent-security)
+**More from RemMap:** [RemMap tools](https://remmap.com/tools) · [Regulatory Citation Drift Report](https://remmap.com/reports/regulatory-citation-drift) · [Foundational Compliance SKILL.md](https://remmap.com/skills) · [Research: Drift in AI Security Crosswalks (Paper #1)](https://remmap.com/research/drift-in-ai-security-crosswalks) · [State of Agent & MCP Security, December 2026](https://remmap.com/reports/state-of-agent-security)
 
 ## Stale MITRE ATLAS IDs in OWASP GenAI Crosswalk v4.0.0
 
@@ -38,11 +38,40 @@ Checked against MITRE ATLAS v2026.12 (audit generated 2026-12-23). Source: [`dat
 
 The OWASP GenAI Crosswalk registry pins MITRE ATLAS at `2026.10`. Full report: [`data/derived/drift-report.md`](data/derived/drift-report.md) · Paper: [`papers/01-drift-in-ai-security-crosswalks.md`](papers/01-drift-in-ai-security-crosswalks.md).
 
+
+## Regulatory Citation Checker & Framework Coverage (v0.2.0)
+
+`remmap-crosswalk citations` (alias `check-citations`) deterministically verifies EU AI Act, DORA, NIST AI RMF 1.0, and NIST SP 800-53 / FedRAMP citations against bundled official catalogs derived from EU Publications Office Official Journal texts and NIST OSCAL catalogs.
+
+> **Empirical finding (EU AI Act):** **4 mapping rows in OWASP GenAI Crosswalk v4.0.0 cite mislabelled EU AI Act articles** carried over from the 2021 draft numbering:
+> - `Art. 29` is labelled *"Deployer obligations"* in **3 rows** (`LLM-Top10-2026:LLM03`, `DSGAI-2026:DSGAI03`, `DSGAI-2026:DSGAI16`) — in the adopted Regulation (EU) 2024/1689, deployer obligations are **`Art. 26`** (*Obligations of deployers of high-risk AI systems*), while `Art. 29` covers conformity assessment body notification applications.
+> - `Art. 72` is labelled *"Fines"* in **1 row** (`DSGAI-2026:DSGAI08`) — in the adopted Regulation (EU) 2024/1689, penalties/fines are **`Art. 99`** (*Penalties*), while `Art. 72` covers post-market monitoring by providers.
+> - **Timeline accuracy (Regulation (EU) 2026/1744):** Article 50 AI-interaction transparency obligations have been live since **2026-08-02**; high-risk Annex III obligations apply **2027-12-02** and Annex I product-safety obligations apply **2028-08-02**.
+
+### Expanded Framework Freshness & Coverage
+
+- All **27** OWASP registry frameworks audited (**0** unchecked).
+- Added **EU Cyber Resilience Act** (Regulation (EU) 2024/2847; Article 14 reporting live 2026-09-11).
+- Added **CRI Profile v2.2** (April 2026) and **FS AI RMF** strictly by official ID and canonical URL reference only (respecting CRI Profile's CC BY-NC-ND 4.0 license; no CRI text is copied or redistributed).
+- Tracking **NIST Draft SI RMF 2.0** (public comment period opened 2026-12-09, closes 2027-02-08).
+
+```bash
+# Run deterministic regulatory citation audit (JSON or Markdown)
+remmap-crosswalk citations --format markdown
+
+# Fail CI when any regulatory citation mismatch or missing ID exists (exit code 2)
+remmap-crosswalk check-citations --fail-on-mismatch
+
+# Look up an official article or control ID (includes renumbering notes & timeline)
+remmap-crosswalk citations --lookup eu-ai-act "Art. 29"
+remmap-crosswalk citations --lookup nist-ai-rmf-1.0 GV-1.6
+```
+
 ## 30-Second Quickstart
 
 ```bash
 # 1. Install (zero runtime dependencies, Python 3.10+)
-pip install "git+https://github.com/remmapai/remmap-crosswalk@v0.1.1"
+pip install remmap-crosswalk
 # or from a clone: git clone https://github.com/remmapai/remmap-crosswalk && cd remmap-crosswalk && pip install .
 
 # 2. Run the drift audit (uses the bundled verified snapshot outside a checkout)
@@ -91,12 +120,14 @@ Query commands read `./data/derived` when you run them inside a checkout. Anywhe
 
 ## Read-Only MCP Server (stdio)
 
-`remmap-crosswalk mcp-server` runs a local JSON-RPC 2.0 MCP server over stdio with four read-only tools:
+`remmap-crosswalk mcp-server` runs a local JSON-RPC 2.0 MCP server over stdio with six read-only tools:
 
 - `lookup_id`: Look up any ATLAS, OWASP LLM/ASI/MCP, MAESTRO, NIST, or RemMap scanner rule ID with staleness status.
 - `map_between`: Map an ID to controls in another framework plus executable RemMap scanner bridges.
 - `drift_since`: Return the latest empirical drift audit report and version delta.
 - `advisories_for_technique`: List RemMap threat-feed advisories deterministically tagged with a technique or risk ID.
+- `check_regulatory_citations`: Deterministically verify EU AI Act, DORA, NIST AI RMF 1.0, and NIST SP 800-53 / FedRAMP citations plus framework freshness.
+- `lookup_regulatory_citation`: Look up an official article/control ID, title, known renumbering notes, and active timeline.
 
 Example MCP client configuration:
 

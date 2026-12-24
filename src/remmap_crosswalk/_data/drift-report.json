@@ -1,6 +1,6 @@
 {
   "schema": "remmap-crosswalk-drift/1",
-  "generated_at": "2026-12-23T23:01:52Z",
+  "generated_at": "2026-12-24T18:05:06Z",
   "atlas_upstream_version": "2026.12",
   "atlas_registry_version": "2026.10",
   "owasp_crosswalk_version": "4.0.0",
@@ -141,5 +141,303 @@
       "detail": "Cited MITRE ATLAS identifier AML.T0057 does not exist in MITRE ATLAS v2026.12 (referenced by LLM-Top10-2026:LLM02).",
       "severity": "high"
     }
-  ]
+  ],
+  "regulatory_citation_summary": {
+    "total_rows_checked": 583,
+    "verified_rows": 579,
+    "mismatch_rows": 4,
+    "missing_id_rows": 0,
+    "unique_mismatches": 2
+  },
+  "audited_framework_freshness": {
+    "audited_at": "2026-12-24",
+    "total_frameworks": 31,
+    "checked": 31,
+    "unchecked": 0,
+    "current": 24,
+    "diverged": 4,
+    "reference_only": 2,
+    "draft_open_for_comment": 1,
+    "entries": [
+      {
+        "id": "aiuc-1",
+        "name": "AIUC-1",
+        "mapped_version": "1.0",
+        "current_version": "2026-07-15",
+        "status": "diverged",
+        "checked_at": "2026-12-24",
+        "url": "https://www.aiuc-1.com/"
+      },
+      {
+        "id": "cis-controls",
+        "name": "CIS Controls v8.1",
+        "mapped_version": "8.1",
+        "current_version": "8.1",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.cisecurity.org/controls"
+      },
+      {
+        "id": "cosai",
+        "name": "CoSAI",
+        "mapped_version": "2025",
+        "current_version": "2025 (working drafts)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.coalitionforsecureai.org/"
+      },
+      {
+        "id": "cwe-cve",
+        "name": "CWE/CVE",
+        "mapped_version": "4.14",
+        "current_version": "4.16+",
+        "status": "diverged",
+        "checked_at": "2026-12-24",
+        "url": "https://cwe.mitre.org/"
+      },
+      {
+        "id": "dora",
+        "name": "DORA",
+        "mapped_version": "EU 2022/2554",
+        "current_version": "EU 2022/2554",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+      },
+      {
+        "id": "enisa-multilayer",
+        "name": "ENISA Multilayer Framework",
+        "mapped_version": "2023",
+        "current_version": "2023",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai"
+      },
+      {
+        "id": "eu-ai-act",
+        "name": "EU AI Act",
+        "mapped_version": "2024/1689",
+        "current_version": "2024/1689 (timeline amended 2026/1744; 4 citation label mismatches)",
+        "status": "diverged",
+        "checked_at": "2026-12-24",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      {
+        "id": "eu-ai-act-cop",
+        "name": "EU AI Act Code of Practice",
+        "mapped_version": "Final (2025-07-10)",
+        "current_version": "Final (2025-07-10)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://code-of-practice.ai/"
+      },
+      {
+        "id": "fedramp",
+        "name": "FedRAMP",
+        "mapped_version": "Rev 5",
+        "current_version": "Rev 5",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.fedramp.gov/"
+      },
+      {
+        "id": "isa-62443",
+        "name": "ISA/IEC 62443",
+        "mapped_version": "2024",
+        "current_version": "2024",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+      },
+      {
+        "id": "iso-27001",
+        "name": "ISO/IEC 27001:2022",
+        "mapped_version": "2022",
+        "current_version": "2022 (Amd 1:2024)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.iso.org/standard/82875.html"
+      },
+      {
+        "id": "iso-42001",
+        "name": "ISO/IEC 42001:2023",
+        "mapped_version": "2023",
+        "current_version": "2023",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.iso.org/standard/81230.html"
+      },
+      {
+        "id": "maestro",
+        "name": "MAESTRO",
+        "mapped_version": "1.0",
+        "current_version": "1.0",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro"
+      },
+      {
+        "id": "mitre-atlas",
+        "name": "MITRE ATLAS",
+        "mapped_version": "2026.10",
+        "current_version": "2026.12",
+        "status": "diverged",
+        "checked_at": "2026-12-24",
+        "url": "https://atlas.mitre.org/"
+      },
+      {
+        "id": "nist-ai-600-1",
+        "name": "NIST AI 600-1",
+        "mapped_version": "2024-07",
+        "current_version": "2024-07",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://doi.org/10.6028/NIST.AI.600-1"
+      },
+      {
+        "id": "nist-ai-rmf",
+        "name": "NIST AI RMF 1.0",
+        "mapped_version": "1.0",
+        "current_version": "1.0 (SI RMF 2.0 draft open until 2027-02-08)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://doi.org/10.6028/NIST.AI.100-1"
+      },
+      {
+        "id": "nist-csf",
+        "name": "NIST CSF 2.0",
+        "mapped_version": "2.0",
+        "current_version": "2.0",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "id": "nist-sp-800-218a",
+        "name": "NIST SP 800-218A",
+        "mapped_version": "Final (2024)",
+        "current_version": "Final (2024)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://doi.org/10.6028/NIST.SP.800-218A"
+      },
+      {
+        "id": "nist-sp-800-82",
+        "name": "NIST SP 800-82 Rev 3",
+        "mapped_version": "Rev 3",
+        "current_version": "Rev 3",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+      },
+      {
+        "id": "owasp-ai-testing",
+        "name": "OWASP AI Testing Guide",
+        "mapped_version": "1.0",
+        "current_version": "1.0",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://owasp.org/www-project-ai-security-and-privacy-guide/"
+      },
+      {
+        "id": "owasp-aisvs",
+        "name": "OWASP AISVS 1.01",
+        "mapped_version": "1.01",
+        "current_version": "1.01",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://owasp.org/www-project-artificial-intelligence-security-verification-standard-aisvs-docs/"
+      },
+      {
+        "id": "owasp-asvs",
+        "name": "OWASP ASVS 5.0.0",
+        "mapped_version": "5.0.0",
+        "current_version": "5.0.0",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://owasp.org/projects/asvs"
+      },
+      {
+        "id": "owasp-nhi",
+        "name": "OWASP NHI Top 10",
+        "mapped_version": "1.0",
+        "current_version": "1.0",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://owasp.org/www-project-non-human-identities-top-10/"
+      },
+      {
+        "id": "owasp-samm",
+        "name": "OWASP SAMM v2.0",
+        "mapped_version": "2.0",
+        "current_version": "2.0",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://owaspsamm.org/model/"
+      },
+      {
+        "id": "pci-dss",
+        "name": "PCI DSS v4.0",
+        "mapped_version": "4.0.1",
+        "current_version": "4.0.1",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.pcisecuritystandards.org/document_library/"
+      },
+      {
+        "id": "soc2",
+        "name": "SOC 2",
+        "mapped_version": "2017 (2022 rev)",
+        "current_version": "2017 (2022 rev)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://www.aicpa-cima.com/resources/landing/2017-trust-services-criteria"
+      },
+      {
+        "id": "stride",
+        "name": "STRIDE",
+        "mapped_version": "2024",
+        "current_version": "2024",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats"
+      },
+      {
+        "id": "cri-profile-v2.2",
+        "name": "CRI Profile v2.2",
+        "mapped_version": "reference_only",
+        "current_version": "2.2 (2026-04)",
+        "status": "reference_only",
+        "checked_at": "2026-12-24",
+        "url": "https://cyberriskinstitute.org/the-profile/"
+      },
+      {
+        "id": "fs-ai-rmf",
+        "name": "FS AI RMF",
+        "mapped_version": "reference_only",
+        "current_version": "2026",
+        "status": "reference_only",
+        "checked_at": "2026-12-24",
+        "url": "https://cyberriskinstitute.org/"
+      },
+      {
+        "id": "eu-cra",
+        "name": "EU Cyber Resilience Act",
+        "mapped_version": "reference_only",
+        "current_version": "2024/2847 (Art. 14 live 2026-09-11)",
+        "status": "current",
+        "checked_at": "2026-12-24",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+      },
+      {
+        "id": "nist-si-rmf-2.0-draft",
+        "name": "NIST Draft SI RMF 2.0",
+        "mapped_version": "draft_tracking",
+        "current_version": "Draft (comments close 2027-02-08)",
+        "status": "draft_open_for_comment",
+        "checked_at": "2026-12-24",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  }
 }

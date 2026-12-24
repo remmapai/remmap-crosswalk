@@ -77,7 +77,7 @@ class TestMCPServerSubprocess(unittest.TestCase):
             tool_names = [t["name"] for t in responses[1]["result"]["tools"]]
             self.assertEqual(
                 tool_names,
-                ["lookup_id", "map_between", "drift_since", "advisories_for_technique"],
+                ["lookup_id", "map_between", "drift_since", "advisories_for_technique", "check_regulatory_citations", "lookup_regulatory_citation"],
             )
             # 3. lookup_id
             r3 = json.loads(responses[2]["result"]["content"][0]["text"])

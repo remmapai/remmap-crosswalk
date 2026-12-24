@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 class TestBundledData(unittest.TestCase):
     def test_bundled_snapshot_matches_repo_derived_data(self) -> None:
-        for name in ("crosswalk.json", "drift-report.json", "drift-report.md", "crosswalk.stix.json"):
+        for name in ("crosswalk.json", "drift-report.json", "drift-report.md", "crosswalk.stix.json", "regulatory-catalog.json"):
             repo = REPO_ROOT / "data" / "derived" / name
             bundled = cli.BUNDLED_DERIVED_DIR / name
             self.assertTrue(bundled.is_file(), f"bundled {name} missing")
@@ -38,6 +38,11 @@ class TestBundledData(unittest.TestCase):
                     rc = cli.main(["drift", "--format", "markdown"])
                 self.assertEqual(rc, 0)
                 self.assertIn("Stale MITRE ATLAS Identifiers Detected", buf.getvalue())
+                buf2 = io.StringIO()
+                with redirect_stdout(buf2):
+                    rc2 = cli.main(["citations", "--fail-on-mismatch"])
+                self.assertEqual(rc2, 2)
+                self.assertIn("Art. 29", buf2.getvalue())
             finally:
                 os.chdir(prev)
 

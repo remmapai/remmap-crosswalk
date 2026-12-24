@@ -6,13 +6,21 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .citations import audit_regulatory_citations, load_regulatory_catalog, lookup_regulatory_citation
+
 
 class CrosswalkStore:
     """In-memory read-only index loaded from derived JSON artifacts."""
 
-    def __init__(self, crosswalk: dict[str, Any], drift_report: dict[str, Any]) -> None:
+    def __init__(
+        self,
+        crosswalk: dict[str, Any],
+        drift_report: dict[str, Any],
+        regulatory_catalog: dict[str, Any] | None = None,
+    ) -> None:
         self.crosswalk = crosswalk
         self.drift_report = drift_report
+        self.regulatory_catalog = regulatory_catalog if regulatory_catalog is not None else load_regulatory_catalog()
         self._items_by_id: dict[str, list[dict[str, Any]]] = {}
         for item in crosswalk.get("items") or []:
             key = str(item.get("item_id") or "").upper()
@@ -28,7 +36,8 @@ class CrosswalkStore:
             )
         crosswalk = json.loads(cw_path.read_text(encoding="utf-8"))
         drift = json.loads(dr_path.read_text(encoding="utf-8")) if dr_path.exists() else {}
-        return cls(crosswalk, drift)
+        reg_cat = load_regulatory_catalog(derived_dir)
+        return cls(crosswalk, drift, regulatory_catalog=reg_cat)
 
     def lookup_id(self, identifier: str) -> dict[str, Any]:
         """Look up any framework ID (ATLAS, OWASP ASI/LLM/MCP, MAESTRO, NIST, or RemMap rule ID)."""
@@ -150,3 +159,15 @@ class CrosswalkStore:
             "total_matches": len(matched),
             "advisories": matched[: max(1, limit)],
         }
+
+    def audit_citations(self, *, framework: str | None = None) -> dict[str, Any]:
+        """Deterministically verify regulatory article and control citations."""
+        return audit_regulatory_citations(
+            self.crosswalk,
+            self.regulatory_catalog,
+            framework_filter=framework,
+        )
+
+    def lookup_citation(self, framework: str, citation_id: str) -> dict[str, Any]:
+        """Look up an official EU AI Act, DORA, NIST AI RMF, or NIST 800-53 citation."""
+        return lookup_regulatory_citation(self.regulatory_catalog, framework, citation_id)

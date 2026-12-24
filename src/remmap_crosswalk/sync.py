@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .advisory_tagger import tag_advisories
+from .citations import audit_regulatory_citations, load_regulatory_catalog
 from .drift import evaluate_drift, render_drift_markdown
 from .models import FrameworkInfo
 from .net import fetch_text
@@ -164,6 +165,21 @@ def build_from_snapshots(
             ).to_dict()
         )
 
+    reg_catalog = load_regulatory_catalog(derived_dir)
+    for ref_fw in reg_catalog.get("reference_frameworks") or []:
+        frameworks.append(
+            FrameworkInfo(
+                id=str(ref_fw["id"]),
+                name=str(ref_fw["name"]),
+                version=str(ref_fw["version"]),
+                url=str(ref_fw["url"]),
+                license=str(ref_fw["license"]),
+                source="remmap-regulatory-catalog",
+                checked_at=ts,
+                item_count=0,
+            ).to_dict()
+        )
+
     all_items = [it.to_dict() for it in atlas_items] + [it.to_dict() for it in mcp_items]
 
     verified_adv = sum(1 for a in tagged_advisories if a.verification_status == "verified")
@@ -194,7 +210,13 @@ def build_from_snapshots(
         "tagged_advisories": [a.to_dict() for a in tagged_advisories],
     }
 
+    cit_audit = audit_regulatory_citations(crosswalk_doc, reg_catalog)
     drift_dict = drift_report.to_dict()
+    drift_dict["regulatory_citation_summary"] = cit_audit["summary"]
+    drift_dict["audited_framework_freshness"] = cit_audit["framework_freshness"]
+    reg_out = derived_dir / "regulatory-catalog.json"
+    if not reg_out.exists():
+        reg_out.write_text(json.dumps(reg_catalog, indent=2) + "\n", encoding="utf-8")
     drift_md = render_drift_markdown(drift_report)
     stix_bundle = build_stix_bundle(crosswalk_doc)
 

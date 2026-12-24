@@ -14,8 +14,28 @@ from .store import CrosswalkStore
 from .sync import build_from_snapshots, fetch_upstream_snapshots
 
 
+BUNDLED_DERIVED_DIR = Path(__file__).resolve().parent / "_data"
+
+
 def _default_data_root() -> Path:
     return Path.cwd() / "data"
+
+
+def resolve_derived_dir(explicit):
+    """Pick the derived-data directory.
+
+    Order: explicit --derived-dir; ./data/derived when it holds a built
+    crosswalk (repository checkout); otherwise the verified snapshot bundled
+    with the installed package, so commands work from any directory.
+    """
+    if explicit is not None:
+        return explicit
+    cwd_derived = _default_data_root() / "derived"
+    if (cwd_derived / "crosswalk.json").is_file():
+        return cwd_derived
+    if (BUNDLED_DERIVED_DIR / "crosswalk.json").is_file():
+        return BUNDLED_DERIVED_DIR
+    return cwd_derived
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -67,8 +87,35 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     default_root = _default_data_root()
-    derived_dir = getattr(args, "derived_dir", None) or (default_root / "derived")
+    explicit_derived = getattr(args, "derived_dir", None)
+    if args.command == "sync":
+        # sync writes into the working directory unless told otherwise
+        derived_dir = explicit_derived or (default_root / "derived")
+    else:
+        derived_dir = resolve_derived_dir(explicit_derived)
 
+    try:
+        return _dispatch(args, default_root, derived_dir)
+    except FileNotFoundError as exc:
+        print(f"remmap-crosswalk: {exc}", file=sys.stderr)
+        if args.command == "sync":
+            print(
+                "remmap-crosswalk: --offline needs cached snapshots in the raw directory; "
+                "run 'remmap-crosswalk sync' without --offline from a checkout.",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                "remmap-crosswalk: run 'remmap-crosswalk sync' first, or pass --derived-dir pointing at a built data/derived directory.",
+                file=sys.stderr,
+            )
+        return 1
+    except json.JSONDecodeError as exc:
+        print(f"remmap-crosswalk: derived data in {derived_dir} is not valid JSON: {exc}", file=sys.stderr)
+        return 1
+
+
+def _dispatch(args, default_root, derived_dir):
     if args.command == "sync":
         raw_dir = args.raw_dir or (default_root / "raw")
         if not args.offline:

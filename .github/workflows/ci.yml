@@ -22,3 +22,10 @@ jobs:
         run: |
           pip install --no-deps .
           remmap-crosswalk --version
+      - name: Verify installed CLI works outside a checkout (bundled snapshot)
+        run: |
+          cd "$RUNNER_TEMP"
+          remmap-crosswalk drift --format markdown | grep -q "Stale MITRE ATLAS Identifiers Detected"
+          remmap-crosswalk export-stix --output crosswalk.stix.json
+          python -c "import json; b=json.load(open('crosswalk.stix.json')); assert b['type']=='bundle' and len(b['objects'])>0"
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | remmap-crosswalk mcp-server | grep -q lookup_id

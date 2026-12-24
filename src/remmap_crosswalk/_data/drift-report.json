@@ -1,0 +1,145 @@
+{
+  "schema": "remmap-crosswalk-drift/1",
+  "generated_at": "2026-12-23T23:01:52Z",
+  "atlas_upstream_version": "2026.12",
+  "atlas_registry_version": "2026.10",
+  "owasp_crosswalk_version": "4.0.0",
+  "total_mappings_checked": 3782,
+  "atlas_unique_cited_ids": 31,
+  "atlas_verified_ids": 25,
+  "atlas_stale_ids": [
+    "AML.T0024.000",
+    "AML.T0024.001",
+    "AML.T0024.002",
+    "AML.T0045",
+    "AML.T0056",
+    "AML.T0057"
+  ],
+  "atlas_stale_id_count": 6,
+  "atlas_stale_mapping_rows": 16,
+  "scanner_stale_ids": [],
+  "unreviewed_mapping_rows": 3454,
+  "reviewed_mapping_rows": 328,
+  "framework_freshness": {
+    "checked": 7,
+    "current": 5,
+    "diverged": 2,
+    "unchecked": 20,
+    "diverged_frameworks": [
+      {
+        "name": "AIUC-1",
+        "mapped": "1.0",
+        "current": "2026-07-15",
+        "checked": "2026-10-02"
+      },
+      {
+        "name": "MITRE ATLAS",
+        "mapped": "4.0",
+        "current": "2026.10",
+        "checked": "2026-11-24"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "finding_type": "version_mismatch",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "REGISTRY_VERSION",
+      "cited_in": [
+        "frameworks-registry.js"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "OWASP GenAI Crosswalk v4.0.0 pins MITRE ATLAS at 2026.10, behind live upstream release 2026.12.",
+      "severity": "medium"
+    },
+    {
+      "finding_type": "stale_id",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "AML.T0024.000",
+      "cited_in": [
+        "DSGAI-2026:DSGAI01",
+        "DSGAI-2026:DSGAI07",
+        "DSGAI-2026:DSGAI09",
+        "DSGAI-2026:DSGAI10",
+        "DSGAI-2026:DSGAI18"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "Cited MITRE ATLAS identifier AML.T0024.000 does not exist in MITRE ATLAS v2026.12 (referenced by DSGAI-2026:DSGAI01, DSGAI-2026:DSGAI07, DSGAI-2026:DSGAI09, DSGAI-2026:DSGAI10, DSGAI-2026:DSGAI18).",
+      "severity": "high"
+    },
+    {
+      "finding_type": "stale_id",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "AML.T0024.001",
+      "cited_in": [
+        "DSGAI-2026:DSGAI18",
+        "LLM-Top10-2026:LLM05"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "Cited MITRE ATLAS identifier AML.T0024.001 does not exist in MITRE ATLAS v2026.12 (referenced by DSGAI-2026:DSGAI18, LLM-Top10-2026:LLM05).",
+      "severity": "high"
+    },
+    {
+      "finding_type": "stale_id",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "AML.T0024.002",
+      "cited_in": [
+        "DSGAI-2026:DSGAI20"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "Cited MITRE ATLAS identifier AML.T0024.002 does not exist in MITRE ATLAS v2026.12 (referenced by DSGAI-2026:DSGAI20).",
+      "severity": "high"
+    },
+    {
+      "finding_type": "stale_id",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "AML.T0045",
+      "cited_in": [
+        "Agentic-Top10-2026:ASI09",
+        "DSGAI-2026:DSGAI21",
+        "LLM-Top10-2026:LLM07"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "Cited MITRE ATLAS identifier AML.T0045 does not exist in MITRE ATLAS v2026.12 (referenced by Agentic-Top10-2026:ASI09, DSGAI-2026:DSGAI21, LLM-Top10-2026:LLM07).",
+      "severity": "high"
+    },
+    {
+      "finding_type": "stale_id",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "AML.T0056",
+      "cited_in": [
+        "Agentic-Top10-2026:ASI04",
+        "LLM-Top10-2026:LLM04",
+        "LLM-Top10-2026:LLM08"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "Cited MITRE ATLAS identifier AML.T0056 does not exist in MITRE ATLAS v2026.12 (referenced by Agentic-Top10-2026:ASI04, LLM-Top10-2026:LLM04, LLM-Top10-2026:LLM08).",
+      "severity": "high"
+    },
+    {
+      "finding_type": "stale_id",
+      "source_framework": "owasp-genai-crosswalk",
+      "target_framework": "mitre-atlas",
+      "cited_id": "AML.T0057",
+      "cited_in": [
+        "LLM-Top10-2026:LLM02"
+      ],
+      "upstream_version": "2026.12",
+      "cited_version": "2026.10",
+      "detail": "Cited MITRE ATLAS identifier AML.T0057 does not exist in MITRE ATLAS v2026.12 (referenced by LLM-Top10-2026:LLM02).",
+      "severity": "high"
+    }
+  ]
+}

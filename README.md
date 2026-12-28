@@ -1,3 +1,8 @@
+> **Archived — Consolidated into Flagship [`remmapai/remmap`](https://github.com/remmapai/remmap) (`v0.14.0+`)**
+>
+> All rules, detection logic, and capabilities from `remmap-crosswalk` are now built directly into the unified modular [`remmap`](https://github.com/remmapai/remmap) CLI and MCP server via `remmap crosswalk (compliance module)`.
+> Install once: `pip install remmap` or `brew install remmapai/tap/remmap`.
+
 # remmap-crosswalk
 
 [![CI](https://github.com/remmapai/remmap-crosswalk/actions/workflows/ci.yml/badge.svg)](https://github.com/remmapai/remmap-crosswalk/actions/workflows/ci.yml)
